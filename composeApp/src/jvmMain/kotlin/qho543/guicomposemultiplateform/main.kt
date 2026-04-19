@@ -6,7 +6,7 @@ import androidx.compose.ui.window.application
 fun main() = application {
     Window(
         onCloseRequest = ::exitApplication,
-        title = "Counter App"
+        title = "Feet to Meter Converter App"
     ) {
         App()
     }
