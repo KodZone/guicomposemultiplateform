@@ -3,23 +3,29 @@ package qho543.guicomposemultiplateform
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 
 @Composable
-fun StateExample() {
-    val messageState = remember { mutableStateOf("Initial State") }
+fun GreetingBox() {
+    val nameState = remember { mutableStateOf("") }
 
     Column {
-        Text("Current value:")
-        Text(messageState.value)
+        TextField(
+            value = nameState.value,
+            onValueChange = {
+                nameState.value = it
+            }
+        )
+        Text("Hello ${nameState.value}!")
     }
 }
 
 @Composable
 fun App() {
     MaterialTheme {
-        StateExample()
+        GreetingBox()
     }
 }
