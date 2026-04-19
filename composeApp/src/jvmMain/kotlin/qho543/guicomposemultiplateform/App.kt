@@ -14,7 +14,7 @@ import androidx.compose.ui.unit.sp
 fun StyledTextsRow() {
     Row {
         Text(
-            text = "Hello",
+            text = "Hello Class of QHO543",
             color = Color.Red,
             fontFamily = FontFamily.Serif,
             fontStyle = FontStyle.Italic,
@@ -22,7 +22,7 @@ fun StyledTextsRow() {
         )
 
         Text(
-            text = "Compose",
+            text = "Solent University",
             color = Color.Blue,
             fontFamily = FontFamily.Monospace,
             fontWeight = FontWeight.Bold,
