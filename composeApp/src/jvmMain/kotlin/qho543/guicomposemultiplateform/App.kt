@@ -7,6 +7,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 
 @Composable
 fun TwoTextsStyled() {
@@ -15,7 +16,7 @@ fun TwoTextsStyled() {
             "Hello World!",
             color = Color.Red,
             fontStyle = FontStyle.Italic,
-            fontFamily = FontFamily.Serif
+            fontSize = 30.sp
         )
         Text(
             "Welcome to Compose Multiplatform Development",
