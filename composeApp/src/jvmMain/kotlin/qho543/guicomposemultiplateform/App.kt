@@ -4,20 +4,22 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 
 @Composable
-fun MultiMessage(message: String, nTimes: Int, colour: Color = Color.Black) {
+fun StateExample() {
+    val messageState = remember { mutableStateOf("Initial State") }
+
     Column {
-        for (i in 1..nTimes) {
-            Text(message, color = colour)
-        }
+        Text("Current value:")
+        Text(messageState.value)
     }
 }
 
 @Composable
 fun App() {
     MaterialTheme {
-        MultiMessage("Hello Compose World!", 3, Color.Blue)
+        StateExample()
     }
 }
