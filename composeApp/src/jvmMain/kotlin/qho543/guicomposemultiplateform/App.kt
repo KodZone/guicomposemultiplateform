@@ -1,6 +1,6 @@
 package qho543.guicomposemultiplateform
 
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -11,8 +11,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun StyledTextsRow() {
-    Row {
+fun StyledTextsColumn() {
+    Column {
         Text(
             text = "Hello Class of QHO543",
             color = Color.Red,
@@ -34,6 +34,7 @@ fun StyledTextsRow() {
 @Composable
 fun App() {
     MaterialTheme {
-        StyledTextsRow()
+        StyledTextsColumn()
     }
 }
+
