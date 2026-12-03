@@ -13,25 +13,38 @@ import androidx.compose.ui.text.font.FontWeight
 
 @Composable
 fun GreetingApp() {
+    // Stores the name currently entered in the text field.
     val nameState = remember { mutableStateOf("") }
+
+    /* Stores the message currently displayed below the button.
+       remember keeps both state objects across recompositions. */
     val greetingState = remember { mutableStateOf("Greeting will appear here") }
 
+    // Column places the input field, button and message one below another.
     Column {
         OutlinedTextField(
             value = nameState.value,
             singleLine = true,
+
+            /* Compose calls this lambda whenever the user edits the field.
+               it contains the full updated text, which is stored in nameState. */
             onValueChange = { nameState.value = it },
+
             label = { Text("Enter your name") }
         )
 
         Button(
             onClick = {
+                /* When clicked, the button reads the current name
+                   and stores the resulting greeting in greetingState. */
                 greetingState.value = "Hello ${nameState.value}!"
             }
         ) {
             Text("Show Greeting")
         }
 
+        /* This Text reads the greeting from greetingState.
+           Compose updates the blue, bold message when that value changes. */
         Text(
             greetingState.value,
             color = Color.Blue,
@@ -42,8 +55,8 @@ fun GreetingApp() {
 
 @Composable
 fun App() {
+    // MaterialTheme provides the default styling for the interface.
     MaterialTheme {
         GreetingApp()
     }
 }
-
