@@ -23,10 +23,49 @@ fun LoginBox() {
     val loggedInState = remember { mutableStateOf(false) }
     val errorState = remember { mutableStateOf("") }
 
-    // Column places the visible components one below another.
     Column {
-        if (loggedInState.value) {
-            // Show the login confirmation and the Logout button.
+        if (!loggedInState.value) {
+            // Show the login form while the user is logged out.
+            OutlinedTextField(
+                value = usernameState.value,
+                singleLine = true,
+
+                /* onValueChange runs whenever the user edits the field.
+                   The implicit parameter it contains the full updated text. */
+                onValueChange = { usernameState.value = it },
+                label = { Text("Username") }
+            )
+
+            OutlinedTextField(
+                value = passwordState.value,
+                singleLine = true,
+                onValueChange = { passwordState.value = it },
+                label = { Text("Password") },
+
+                // Mask the password characters displayed on screen.
+                visualTransformation = PasswordVisualTransformation()
+            )
+
+            Button(onClick = {
+                /* Compare the entered details with the demo credentials.
+                   The && operator requires both comparisons to be true. */
+                if (usernameState.value == "Admin" && passwordState.value == "Admin123") {
+                    // Changing this state makes Compose display the else branch.
+                    loggedInState.value = true
+                    errorState.value = ""
+                } else {
+                    errorState.value = "Invalid username or password"
+                }
+            }) {
+                Text("Login")
+            }
+
+            // Show the error in red when there is a message to display.
+            if (errorState.value.isNotEmpty()) {
+                Text(errorState.value, color = Color.Red)
+            }
+        } else {
+            // Show the confirmation and Logout button after a successful login.
             Text("Logged in as Admin")
 
             Button(onClick = {
@@ -39,55 +78,13 @@ fun LoginBox() {
             }) {
                 Text("Logout")
             }
-        } else {
-            // Show the login form when the user is logged out.
-            OutlinedTextField(
-                value = usernameState.value,
-                singleLine = true,
-
-                /* onValueChange runs whenever the user edits the field.
-                   it contains the full updated text. */
-                onValueChange = { usernameState.value = it },
-                label = { Text("Username") }
-            )
-
-            OutlinedTextField(
-                value = passwordState.value,
-                singleLine = true,
-                onValueChange = { passwordState.value = it },
-                label = { Text("Password") },
-
-                /* Mask the password characters displayed on screen.
-                   passwordState still holds the text entered by the user. */
-                visualTransformation = PasswordVisualTransformation()
-            )
-
-            Button(onClick = {
-                /* Compare both fields with the hard-coded demo credentials.
-                   The && operator requires both case-sensitive comparisons to match. */
-                if (usernameState.value == "Admin" && passwordState.value == "Admin123") {
-                    // Compose switches to the logged-in view when this state changes.
-                    loggedInState.value = true
-                    errorState.value = ""
-                } else {
-                    // Store the error message so Compose can display it below the button.
-                    errorState.value = "Invalid username or password"
-                }
-            }) {
-                Text("Login")
-            }
-
-            // Display the error in red when errorState contains a message.
-            if (errorState.value.isNotEmpty()) {
-                Text(errorState.value, color = Color.Red)
-            }
         }
     }
 }
 
 @Composable
 fun App() {
-    // MaterialTheme provides the default colours and text styles for the interface.
+    // MaterialTheme provides the default colours and text styles.
     MaterialTheme {
         LoginBox()
     }
